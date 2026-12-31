@@ -1,0 +1,6 @@
+{
+  "name": "Aditi · New Year 2027",
+  "description": "A cinematic New Year 2027 digital greeting surprise for Aditi with a starry sky, golden envelope, animated letter, countdown, and golden fireworks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,456 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-night-void: #04060f;
+  --color-night-deep: #090e1f;
+  --color-night-horizon: #11162c;
+  --color-gold-cream: #fff4d6;
+  --color-gold-champagne: #e8c675;
+  --color-gold-burnished: #c99a3e;
+  --color-gold-antique: #8f6923;
+  --color-ivory: #f5efe2;
+  --color-ivory-muted: #d4c7ae;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    min-height: 100dvh;
+    background-color: #04060f;
+    color: #f5efe2;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.gold-text {
+  background: linear-gradient(
+    180deg,
+    #fff7e2 0%,
+    #f0d48d 32%,
+    #d4a64a 68%,
+    #9e7325 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-text-shimmer {
+  background: linear-gradient(
+    110deg,
+    #c99a3e 0%,
+    #f0d48d 28%,
+    #fff8e7 50%,
+    #e8c675 72%,
+    #b6852f 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-sweep 5.5s ease-in-out infinite;
+}
+
+.gold-btn-glow {
+  box-shadow:
+    0 0 0 1px rgba(240, 212, 141, 0.5),
+    0 10px 35px -8px rgba(201, 154, 62, 0.48),
+    0 0 42px -12px rgba(255, 244, 214, 0.42);
+}
+
+.gold-btn-glow:hover {
+  box-shadow:
+    0 0 0 1px rgba(255, 244, 214, 0.8),
+    0 14px 44px -6px rgba(232, 198, 117, 0.62),
+    0 0 56px -10px rgba(255, 244, 214, 0.55);
+}
+
+.velvet-surface {
+  background: linear-gradient(
+    165deg,
+    rgba(13, 18, 36, 0.82) 0%,
+    rgba(7, 10, 22, 0.88) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 244, 214, 0.14);
+}
+
+/* Opening ADITI letter reveal */
+@keyframes letter-emerge {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.92);
+    filter: blur(10px);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.animate-letter-emerge {
+  animation: letter-emerge 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes shimmer-sweep {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes soft-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-fade-up {
+  animation: soft-fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Envelope floating hover */
+@keyframes envelope-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(0.8deg);
+  }
+}
+
+.animate-envelope-float {
+  animation: envelope-float 5.2s ease-in-out infinite;
+}
+
+/* Subtle seal glow */
+@keyframes seal-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 6px 20px rgba(0, 0, 0, 0.5),
+      0 0 18px rgba(232, 198, 117, 0.35),
+      inset 0 1px 2px rgba(255, 244, 214, 0.55);
+  }
+  50% {
+    box-shadow:
+      0 8px 26px rgba(0, 0, 0, 0.55),
+      0 0 32px rgba(240, 212, 141, 0.62),
+      inset 0 1px 3px rgba(255, 244, 214, 0.8);
+  }
+}
+
+.animate-seal-breathe {
+  animation: seal-breathe 3.4s ease-in-out infinite;
+}
+
+/* Golden butterfly gentle flutter */
+@keyframes wing-left {
+  0%,
+  100% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(64deg);
+  }
+}
+
+@keyframes wing-right {
+  0%,
+  100% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(-64deg);
+  }
+}
+
+.butterfly-wing-left {
+  transform-origin: right center;
+  animation: wing-left 0.68s ease-in-out infinite;
+}
+
+.butterfly-wing-right {
+  transform-origin: left center;
+  animation: wing-right 0.68s ease-in-out infinite;
+}
+
+@keyframes butterfly-drift-a {
+  0% {
+    transform: translate3d(0vw, 0vh, 0) rotate(-10deg) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  45% {
+    transform: translate3d(26vw, -16vh, 0) rotate(8deg) scale(1);
+    opacity: 0.85;
+  }
+  78% {
+    transform: translate3d(52vw, -30vh, 0) rotate(-6deg) scale(0.92);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(68vw, -44vh, 0) rotate(12deg) scale(0.75);
+    opacity: 0;
+  }
+}
+
+@keyframes butterfly-drift-b {
+  0% {
+    transform: translate3d(0vw, 0vh, 0) rotate(12deg) scale(0.72);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.58;
+  }
+  50% {
+    transform: translate3d(-24vw, -18vh, 0) rotate(-10deg) scale(0.95);
+    opacity: 0.75;
+  }
+  85% {
+    transform: translate3d(-46vw, -36vh, 0) rotate(8deg) scale(0.8);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(-60vw, -48vh, 0) rotate(-4deg) scale(0.65);
+    opacity: 0;
+  }
+}
+
+.animate-butterfly-a {
+  animation: butterfly-drift-a 16s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-butterfly-b {
+  animation: butterfly-drift-b 21s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+/* Very subtle glowing hearts floating softly */
+@keyframes subtle-heart-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.24;
+  }
+  55% {
+    transform: translate3d(14px, -48px, 0) scale(0.95);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(-10px, -110px, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.animate-subtle-heart {
+  animation: subtle-heart-rise 9s ease-in-out infinite;
+}
+
+/* Countdown digit zoom and astrolabe ring */
+@keyframes countdown-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+.animate-countdown-pop {
+  animation: countdown-pop 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ring-expand {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) rotate(0deg);
+  }
+  25% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42) rotate(32deg);
+  }
+}
+
+.animate-ring-expand {
+  animation: ring-expand 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 0.9;
+  }
+  55%,
+  100% {
+    opacity: 0.1;
+  }
+}
+
+.animate-caret-blink {
+  animation: caret-blink 0.9s steps(1, end) infinite;
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 42s linear infinite;
+}
+
+/* Perspective helpers for 3D envelope flap */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Silky smooth scene layer transitions */
+.scene-layer {
+  transition:
+    opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scene-enter {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.scene-exit {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0) scale(0.985);
+  pointer-events: none;
+}
+
+/* Silky accordion unfold for secret message */
+.smooth-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    grid-template-rows 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.smooth-accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.smooth-accordion-inner {
+  overflow: hidden;
+}
+
+/* Gentle bloom when a scene exits */
+@keyframes soft-dissolve-out {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) scale(0.985);
+  }
+}
+
+.animate-soft-dissolve-out {
+  animation: soft-dissolve-out 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Continuous breathing countdown halo */
+@keyframes halo-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.06);
+  }
+}
+
+.animate-halo-pulse {
+  animation: halo-pulse 2.2s ease-in-out infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-envelope-float,
+  .animate-seal-breathe,
+  .animate-butterfly-a,
+  .animate-butterfly-b,
+  .animate-subtle-heart,
+  .animate-slow-spin,
+  .animate-halo-pulse,
+  .gold-text-shimmer {
+    animation: none !important;
+  }
+  .animate-letter-emerge,
+  .animate-soft-fade-up,
+  .scene-layer,
+  .smooth-accordion {
+    transition-duration: 0.2s !important;
+    animation-duration: 0.2s !important;
+  }
+}
